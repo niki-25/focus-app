@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Focus App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #121212;
+      color: white;
+    }
+    .container {
+      margin-top: 100px;
+    }
+    .timer {
+      font-size: 80px;
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .start { background: #4CAF50; }
+    .pause { background: #FF9800; }
+    .reset { background: #f44336; }
+    .mode { background: #2196F3; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Focus App</h1>
+  <div class="timer" id="timer">25:00</div>
+
+  <button class="start" onclick="startTimer()">Start</button>
+  <button class="pause" onclick="pauseTimer()">Pause</button>
+  <button class="reset" onclick="resetTimer()">Reset</button>
+  <br>
+  <button class="mode" onclick="setMode('focus')">Focus</button>
+  <button class="mode" onclick="setMode('break')">Break</button>
+</div>
+
+<script>
+let time = 25 * 60;
+let timerInterval = null;
+let mode = 'focus';
+
+function updateDisplay() {
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+  document.getElementById("timer").innerText =
+    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    if (time > 0) {
+      time--;
+      updateDisplay();
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      alert("Time's up!");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  setMode(mode);
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  if (mode === 'focus') {
+    time = 25 * 60;
+  } else {
+    time = 5 * 60;
+  }
+  updateDisplay();
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>
